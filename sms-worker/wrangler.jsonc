@@ -1,0 +1,30 @@
+{
+  "name": "sms-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../sms-fe/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    {
+      "pattern": "smsproto.haymethegreat.one",
+      "custom_domain": true
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "d1b46b07059c4e34ae804f8793ee1cde"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "bucket_name": "sms-photos",
+      "binding": "PHOTOS"
+    }
+  ]
+}
